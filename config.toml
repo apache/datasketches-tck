@@ -15,7 +15,7 @@
 
 [snapshot.cpp]
 repository = "https://github.com/apache/datasketches-cpp.git"
-commit = "16d4ea6f2013f7fb005eb53ea2b88bf5da937652"
+commit = "5241bfa27580203be80784a668ece93c8d2d6103"
 
 [snapshot.go]
 repository = "https://github.com/apache/datasketches-go.git"
@@ -27,4 +27,4 @@ commit = "fe31572f5190d728e88c651dfd8db1b89af154fc"
 
 [snapshot.rust]
 repository = "https://github.com/apache/datasketches-rust.git"
-commit = "5f6858906ad153a3029098a91faf59343268258c"
+commit = "1ad44352b22b5bb79c7bed8ad13edcbab8f1077c"
