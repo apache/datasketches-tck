@@ -27,4 +27,4 @@ commit = "028462110b0a995dcf49caecd3c59cbaf49ccea0"
 
 [snapshot.rust]
 repository = "https://github.com/apache/datasketches-rust.git"
-commit = "b81e380bed309ca723a33f33e6291b5c3a9cea17"
+commit = "1b1130c9d52f76d0a2381bffbd818901293d866a"
