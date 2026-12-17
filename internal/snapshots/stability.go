@@ -39,7 +39,7 @@ var countPattern = regexp.MustCompile(`_n([0-9]+)(?:_|$)`)
 // https://www.mail-archive.com/dev%40datasketches.apache.org/msg04302.html.
 // They are intentionally source-specific: for example, the pinned Go KLL
 // generator enables its deterministic test offset, while C++ and Java do not,
-// and the Rust Bloom filter generator uses a fixed seed.
+// and Rust's datagen deterministically seeds all randomized sketches.
 
 func cppStability(path string) Stability {
 	name := filepath.Base(path)
@@ -77,18 +77,10 @@ func goStability(path string) Stability {
 	}
 }
 
-func rustStability(path string) Stability {
-	name := filepath.Base(path)
-	switch {
-	case strings.HasPrefix(name, "density_") && countAtLeast(name, 100):
-		return Unstable
-	case strings.HasPrefix(name, "kll_") && countAtLeast(name, 1000):
-		return Unstable
-	case strings.HasPrefix(name, "req_float_") && countAtLeast(name, 100):
-		return Unstable
-	default:
-		return Stable
-	}
+func rustStability(_ string) Stability {
+	// datasketches-rust's datagen seeds kll, req, quantiles, and density
+	// deterministically and uses fixed seeds for bloom and xor.
+	return Stable
 }
 
 func cppOrJavaUnstable(name string) bool {

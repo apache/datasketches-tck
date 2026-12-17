@@ -53,11 +53,12 @@ func TestSnapshotStability(t *testing.T) {
 		{name: "rust deterministic count-min v2", stability: rustStability, path: "count_min_v2_n1000_rust.sk", expected: Stable},
 		{name: "rust deterministic xor filter", stability: rustStability, path: "xor16_n100000_rust.sk", expected: Stable},
 		{name: "rust exact density", stability: rustStability, path: "density_double_n10_rust.sk", expected: Stable},
-		{name: "rust compacted density", stability: rustStability, path: "density_double_n100_rust.sk", expected: Unstable},
+		{name: "rust compacted density", stability: rustStability, path: "density_double_n100_rust.sk", expected: Stable},
 		{name: "rust exact KLL", stability: rustStability, path: "kll_string_n100_rust.sk", expected: Stable},
-		{name: "rust compacted KLL", stability: rustStability, path: "kll_string_n1000_rust.sk", expected: Unstable},
+		{name: "rust compacted KLL", stability: rustStability, path: "kll_string_n1000_rust.sk", expected: Stable},
+		{name: "rust compacted quantiles", stability: rustStability, path: "quantiles_double_n1000_rust.sk", expected: Stable},
 		{name: "rust exact REQ", stability: rustStability, path: "req_float_mixed_n10_rust.sk", expected: Stable},
-		{name: "rust compacted REQ", stability: rustStability, path: "req_float_n100_rust.sk", expected: Unstable},
+		{name: "rust compacted REQ", stability: rustStability, path: "req_float_n100_rust.sk", expected: Stable},
 	}
 
 	for _, test := range tests {
