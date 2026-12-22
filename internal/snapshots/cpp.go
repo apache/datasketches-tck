@@ -41,6 +41,9 @@ func generateCPP(
 		"-B", build,
 		"-DGENERATE=true",
 		"-DCMAKE_BUILD_TYPE=Release",
+		// Newer C++ versions write the snapshots to this directory. Older ones ignore it and write
+		// them elsewhere in the build directory. Both are collected below.
+		"-DSERIALIZATION_TEST_DATA_DIR="+filepath.Join(build, "serialization_test_data"),
 	); err != nil {
 		return err
 	}
